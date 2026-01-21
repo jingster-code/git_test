@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-Prioritized To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">
+        <h1>JavaScript is required</h1>
+        <p>Please enable JavaScript or open this file in a local web server to see the AI-prioritized to-do list.</p>
+      </div>
+    </noscript>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="eyebrow">AI Focus Board</p>
+          <h1>Smart To-Do List</h1>
+          <p class="subtitle">
+            Capture tasks, let the AI prioritize by urgency, impact, and deadlines, and flag what matters most.
+          </p>
+        </div>
+        <div class="scoreboard" aria-live="polite">
+          <div>
+            <span class="scoreboard__label">Focus tasks</span>
+            <span class="scoreboard__value" id="focus-count">0</span>
+          </div>
+          <div>
+            <span class="scoreboard__label">Total tasks</span>
+            <span class="scoreboard__value" id="total-count">0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="input-card">
+        <form id="task-form">
+          <div class="field">
+            <label for="task-title">Task</label>
+            <input
+              id="task-title"
+              name="task-title"
+              type="text"
+              placeholder="e.g. Prepare board deck"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="task-notes">Notes</label>
+            <input
+              id="task-notes"
+              name="task-notes"
+              type="text"
+              placeholder="Context, dependencies, or urgency cues"
+            />
+          </div>
+          <div class="field">
+            <label for="task-deadline">Deadline</label>
+            <input id="task-deadline" name="task-deadline" type="date" />
+          </div>
+          <div class="field">
+            <label for="task-impact">Impact</label>
+            <select id="task-impact" name="task-impact">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-effort">Effort</label>
+            <select id="task-effort" name="task-effort">
+              <option value="quick">Quick win</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="deep">Deep work</option>
+            </select>
+          </div>
+          <button type="submit" class="primary">Add task</button>
+        </form>
+        <div class="input-card__tip">
+          <h2>How the AI scores</h2>
+          <ul>
+            <li>Deadline proximity</li>
+            <li>Keywords like “ASAP”, “today”, or “blocking”</li>
+            <li>Impact vs. effort tradeoffs</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board__column">
+          <h2>AI Priority Queue</h2>
+          <p class="board__hint">Tasks ranked from highest to lowest AI score.</p>
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        </div>
+        <aside class="board__column board__column--insights">
+          <h2>AI Insights</h2>
+          <div class="insight-card" id="insight-card">
+            <h3>Focus next</h3>
+            <p id="focus-task">Add tasks to see your AI focus suggestions.</p>
+            <div class="insight-tags" id="focus-tags"></div>
+          </div>
+          <div class="insight-card">
+            <h3>Focus checklist</h3>
+            <ul class="checklist">
+              <li>Block 60-90 minutes for deep work items.</li>
+              <li>Bundle quick wins into a 20 minute sprint.</li>
+              <li>Confirm any dependencies for blocking tasks.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <template id="task-template">
+      <li class="task">
+        <div class="task__header">
+          <h3 class="task__title"></h3>
+          <span class="task__score"></span>
+        </div>
+        <p class="task__notes"></p>
+        <div class="task__meta">
+          <span class="task__badge task__badge--deadline"></span>
+          <span class="task__badge task__badge--impact"></span>
+          <span class="task__badge task__badge--effort"></span>
+          <span class="task__badge task__badge--flag">Flagged</span>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
